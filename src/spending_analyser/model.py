@@ -37,10 +37,18 @@ def predict_confident(model: Pipeline, descriptions: pd.Series, threshold: float
     
     Less confident predictions are returned as None.
     """
-    probabilities = model.predict_proba(descriptions)
-    best = probabilities.argmax(axis=1)
-    confidence = probabilities.max(axis=1)
-
-    result = pd.Series(model.classes_[best], index=descriptions.index, dtype=object)
-    result[confidence < threshold] = None
+    suggestions = suggest_categories(model, descriptions)
+    result = suggestions["suggestion"].astype(object)
+    result[suggestions["confidence"] < threshold] = None
     return result
+
+def suggest_categories(model: Pipeline, descriptions: pd.Series) -> pd.DataFrame:
+    """Return the model's best guess and its confidence for each description."""
+    probabilities = model.predict_proba(descriptions)
+    return pd.DataFrame(
+        {
+            "suggestion": model.classes_[probabilities.argmax(axis=1)],
+            "confidence": probabilities.max(axis=1),
+        },
+        index=descriptions.index
+    )

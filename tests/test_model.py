@@ -1,6 +1,6 @@
 import pandas as pd
 
-from spending_analyser.model import load_model, save_model, train_model, predict_confident
+from spending_analyser.model import load_model, save_model, train_model, predict_confident, suggest_categories
 
 def make_training_df():
     """Manual Groceries and Eating out labels, a rare category, and rule rows with a wrong label."""
@@ -46,3 +46,9 @@ def rest_predictions_keep_input_index():
     model = train_model(make_training_df())
     descriptions = pd.Series(["TESCO STORES", "PRET A MANGER"], index=[10, 20])
     assert list(result.index) == [10, 20]
+
+def test_suggestions_include_category_and_confidence():
+    model = train_model(make_training_df())
+    result = suggest_categories(model, pd.Series(["TESCO STORES"], index=[7]))
+    assert result.loc[7, "suggestion"] == "Groceries"
+    assert 0 <= result.loc[7, "confidence"] <= 1
