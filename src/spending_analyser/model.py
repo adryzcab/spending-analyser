@@ -1,12 +1,15 @@
 import joblib
 import pandas as pd
+
+from typing import Optional
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import Pipeline, make_pipeline
 
 MIN_EXAMPLES = 5
+MIN_CATEGORIES = 2
 
-def train_model(df: pd.DataFrame) -> Pipeline:
+def train_model(df: pd.DataFrame) -> Optional[Pipeline]:
     """Train a category model on manually labelled transactions only.
     
     
@@ -16,6 +19,8 @@ def train_model(df: pd.DataFrame) -> Pipeline:
     labelled = df[df["category_source"] == "manual"]
     counts = labelled["category"].value_counts()
     keep = counts[counts >= MIN_EXAMPLES].index
+    if len(keep) < MIN_CATEGORIES:
+        return None
     labelled = labelled[labelled["category"].isin(keep)]
 
     pipeline = make_pipeline(CountVectorizer(), MultinomialNB())

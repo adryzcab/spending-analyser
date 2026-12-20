@@ -52,3 +52,13 @@ def test_suggestions_include_category_and_confidence():
     result = suggest_categories(model, pd.Series(["TESCO STORES"], index=[7]))
     assert result.loc[7, "suggestion"] == "Groceries"
     assert 0 <= result.loc[7, "confidence"] <= 1
+
+def test_no_model_when_too_few_labels():
+    df = make_training_df().head(3)
+    assert train_model(df) is None
+
+def test_no_model_with_only_one_category():
+    df = make_training_df()
+    df = df[df["category"] == "Groceries"]
+    assert train_model(df) is None
+
