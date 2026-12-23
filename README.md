@@ -62,7 +62,23 @@ Review transactions and confirm or correct their categories:
 python label.py
 ```
 
-It shows every "Other" transactions, then a random sample of rule-labelled ones. Press Enter to confirm, tpye a category to change it, 's' to skip, or 'q' to quit. Reviewed transactions are saved as manual labels, which are never overwritten when the keyword rules change.
+It shows every "Other" transactions, then a random sample of rule-labelled ones. For "Other" transactions, a model trained on my your previous labels suggests a category with its confidence, e.g. 'model: Eating out (48%)'.
+
+Press Ente to keep the current category, 'a' to accept the suggestion, type a category to change it, 's' to skip, 'q' to quit. Reviewed transactions are saved as manual labels, which are never overwritten when the keyword rules change. If there aren't enough labels yet, labelling works without suggestions.
+
+## Category model
+A Naive Bayes text classifier (scikit-learn) learns categories from
+transaction descriptions, using manual labels only.
+
+| Evaluation (5-fold cross-validation) | Model | Majority-class baseline |
+|---|---|---|
+| Familiar merchants | 85% ± 3% | 47% |
+| Unseen merchants (grouped by merchant) | 53% ± 10% | 48% |
+
+The model is good at recognising merchants it has seen before, but weak on
+new ones. Confidence thresholds weren't reliable enough to fill in
+categories automatically, so the model only suggests; a person confirms
+every label.
 
 ## Planned Features
 - [x] Load and clean bank transaction CSV
@@ -74,10 +90,11 @@ It shows every "Other" transactions, then a random sample of rule-labelled ones.
 - [x] Review and correct categories by hand.
 - [ ] Automatically ingest new CSVs from a folder
 - [ ] Interactive dashboard
-- [ ] ML-based auto-categorisation
+- [x] ML-based category suggestions during labelling
+- [ ] Automatic categorisation for confident predictions
 
 ## Tech Stack
-Python, pandas, matplotlib, SQLite, pytest
+Python, pandas, matplotlib, SQLite, pytest, scikit-learn
 
 ## Status
 🚧 In progress

@@ -10,3 +10,12 @@ def test_asnwer_ignores_case_and_spaces():
 
 def test_unknown_answer_returns_none():
     assert resolve_answer("Holidays", "Other", CATEGORIES) is None
+
+def test_a_accepts_suggestion():
+    assert resolve_answer("a", "Other", CATEGORIES, suggestion="Groceries") == "Groceries"
+
+def test_a_without_suggestion_is_rejected():
+    assert resolve_answer("a", "Groceries", CATEGORIES) is None
+
+def test_empty_answer_ignores_suggestion():
+    assert resolve_answer("", "Other", CATEGORIES, suggestion="Groceries") == "Other"
