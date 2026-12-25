@@ -6,7 +6,7 @@ SAMPLE_PATH = "data/sample/hsbc_sample.csv"
 # categorise(): single transaction
 
 def test_tesco_is_groceries():
-    assert categorise("TESCO STORES 3927 LONDON", -14.62) == 'Rent'
+    assert categorise("TESCO STORES 3927 LONDON", -14.62) == 'Groceries'
 
 def test_lowercase_description_still_matches():
     assert categorise("tesco express", -3.10) == "Groceries"
