@@ -225,3 +225,4 @@ notebooks/01_explore_hsbc.ipynb
 *.db
 models/
 .env
+data/results/
