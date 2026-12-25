@@ -1,5 +1,11 @@
 from typing import List, Optional
 
+import anthropic
+from dotenv import load_dotenv
+
+MODEL = "claude-haiku-5-5"
+MAX_TOKENS = 20
+
 
 def build_prompt(description: str, categories: List[str]) -> str:
     """Build a prompt asking for the category of one bank transactions."""
@@ -20,3 +26,20 @@ def parse_reply(reply: str, categories: List[str]) -> Optional[str]:
         if category.lower() == cleaned.lower():
             return category
     return None
+
+def ask_llm(prompt: str) -> str:
+    """Send one prompt to the Claude API and return the reply text.
+    
+    
+    Reads ANTHROPIC_API_KEY from the environment or a .env file. 
+    Raises an error if the request fails, so failures are never
+    mistaken for wrong answers.
+    """
+    load_dotenv()
+    client = anthropic.Anthropic()
+    message = client.messages.create(
+        model=MODEL,
+        max_tokens=MAX_TOKENS,
+        messages=[{"role": "user", "content": prompt}],
+    )
+    return message.content[0].text
