@@ -9,6 +9,8 @@ dependencies = [
     "pandas",
     "matplotlib",
     "scikit-learn"
+    "anthropic",
+    "python-dotenv".
 ]
 
 [tool.setuptools.packages.find]
