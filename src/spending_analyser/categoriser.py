@@ -3,7 +3,7 @@ import re
 
 
 CATEGORY_RULES = {
-    "Groceries": ["TESCO", "SAINSBURYS", "LIDL", "ICELAND", "SUPERMARKET", "TIAN TIAN", "ALDI", "OSEYO"],
+    "Groceries": ["TESCO", "SAINSBURYS", "LIDL", "ICELAND", "SUPERMARKET", "TIAN TIAN", "ALDI", "OSEYO", "M&S", "MARKS&SPENCER", "ORIENTA"],
     "Transport": ["TFL", "UBER"],
     "Eating out": ["CAFE", "PRET", "NANDOS"],
     "Shopping": ["AMAZON", "PRIMARK", "TEMU.COM"],
@@ -42,5 +42,4 @@ def add_categories(df: pd.DataFrame) -> pd.DataFrame:
         axis=1,
     )
     return df
-
 

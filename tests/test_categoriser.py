@@ -99,3 +99,12 @@ def test_aldi_is_groceries():
 
 def test_oseyo_is_groceries():
     assert categorise("OSEYO LONDON", -9.13) == "Groceries"
+
+def test_m_and_s_is_groceries():
+    assert categorise("M&S QUEENSWAY LONDON )))", -8.50) == "Groceries"
+
+def test_marks_and_spencer_is_groceries():
+    assert categorise("MARKS&SPENCER PLC NOTTING HILL )))", -12.00) == "Groceries"
+
+def test_orienta_is_groceries():
+    assert categorise("CLR*SIMPLY ORIENTA LONDON )))", -15.20) == "Groceries"
