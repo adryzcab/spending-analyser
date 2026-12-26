@@ -1,4 +1,5 @@
 # Spending Analyser
+![Tests](https://github.com/adryzcab/spending-analyser/actions/workflows/tests.yml/badge.svg)
 
 A Python tool that analyses, categorises, and visualises personal spending to take the guesswork out of budgeting.
 
