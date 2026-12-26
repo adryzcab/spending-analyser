@@ -11,6 +11,8 @@ dependencies = [
     "scikit-learn",
     "anthropic",
     "python-dotenv",
+    "fastapi",
+    "uvicorn",
 ]
 
 [tool.setuptools.packages.find]

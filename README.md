@@ -23,7 +23,7 @@ Then install:
 
 ```
 pip install -e .
-pip install pytest
+pip install pytest httpx
 ```
 
 Run the tests with:
