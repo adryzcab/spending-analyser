@@ -40,6 +40,7 @@ def ask_llm(prompt: str) -> str:
     message = client.messages.create(
         model=MODEL,
         max_tokens=MAX_TOKENS,
+        thinking={"type": "disabled"},
         messages=[{"role": "user", "content": prompt}],
     )
-    return message.content[0].text
+    return "".join(block.text for block in message.content if block.type == "text")
