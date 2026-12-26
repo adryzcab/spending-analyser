@@ -89,6 +89,40 @@ new ones. Confidence thresholds weren't reliable enough to fill in
 categories automatically, so the model only suggests; a person confirms
 every label.
 
+## API
+A FastAPI service categorises a single transaction: keyword rules first,
+then the model for anything the rules don't recognise.
+
+First, train the deployable model (it excludes transfers and any reviewed
+rows containing names, and is saved to the git-ignored `models/` folder):
+
+```
+python train_deployable.py
+```
+
+Then start the server:
+
+```
+uvicorn app:app --reload
+```
+
+Interactive documentation: http://localhost:8000/docs
+
+Example request to `POST /categorise`:
+
+```json
+{"description": "TESCO STORES 3297", "amount": -12.5}
+```
+
+Response:
+
+```json
+{"category": "Groceries", "source": "rule", "confidence": null}
+```
+
+`source` is `rule` or `model`; `confidence` is only set when the model
+answered. `GET /health` returns `{"status": "ok"}`.
+
 ### Naive Bayes vs an LLM
 On 242 labelled transactions from unseen merchants, with both choosing
 from the same categories:
@@ -112,14 +146,18 @@ removing anything containing names.
 - [x] Combine multiple CSVs with de-duplication
 - [x] Store transactions in SQLite, with manual category corrections
 - [x] Add new statements to the database without duplicates
-- [x] Review and correct categories by hand.
-- [ ] Automatically ingest new CSVs from a folder
-- [ ] Interactive dashboard
+- [x] Review and correct categories by hand
 - [x] ML-based category suggestions during labelling
+- [x] Compare an LLM against the model on unseen merchants
+- [x] Serve categorisation through a FastAPI web service
+- [ ] Automatically ingest new CSVs from a folder
 - [ ] Automatic categorisation for confident predictions
+- [ ] Interactive dashboard
+- [ ] Package the API with Docker
+- [ ] Deploy the API online
 
 ## Tech Stack
-Python, pandas, matplotlib, SQLite, pytest, scikit-learn
+Python, pandas, matplotlib, SQLite, pytest, scikit-learn, Anthropic API, FastAPI,
 
 ## Status
 🚧 In progress
