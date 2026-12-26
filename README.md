@@ -31,6 +31,14 @@ Run the tests with:
 pytest
 ```
 
+To run the LLM comparison, create a  `.env` file in the project root 
+(it is git-ignored) containing your Anthropic API key:
+
+```
+ANTHROPIC_API_KEY=your-key-here
+```
+
+
 ## Usage
 Run `run.py` with one or more HSBC CSV exportss.
 Transactions are saved to a local SQLite database (`data/spending.db`),
@@ -70,15 +78,31 @@ Press Ente to keep the current category, 'a' to accept the suggestion, type a ca
 A Naive Bayes text classifier (scikit-learn) learns categories from
 transaction descriptions, using manual labels only.
 
-| Evaluation (5-fold cross-validation) | Model | Majority-class baseline |
+| Evaluation | Model | Majority-class baseline |
 |---|---|---|
-| Familiar merchants | 85% ± 3% | 47% |
+| Familiar merchants (5-fold CV) | 85% ± 3% | 47% |
 | Unseen merchants (grouped by merchant) | 53% ± 10% | 48% |
 
 The model is good at recognising merchants it has seen before, but weak on
 new ones. Confidence thresholds weren't reliable enough to fill in
 categories automatically, so the model only suggests; a person confirms
 every label.
+
+### Naive Bayes vs an LLM
+On 242 labelled transactions from unseen merchants, with both choosing
+from the same categories:
+
+| Approach | Accuracy |
+|---|---|
+| Naive Bayes (merchant hidden from training) | 54% |
+| LLM, zero-shot (Claude Haiku) | 74% |
+
+The LLM's general knowledge of merchants beats the model on unfamiliar
+ones, with no training data, and all of its replies were valid categories.
+Its main errors were regular grocery shops that it called Shopping or
+Eating out: it knows the world, but not my definitions. Those shops now
+have keyword rules. Only transaction descriptions were sent, after
+removing anything containing names.
 
 ## Planned Features
 - [x] Load and clean bank transaction CSV
